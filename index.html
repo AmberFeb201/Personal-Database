@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鑑賞記録アーカイブ（映画・アニメ）</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f0f2f5;
+      --text: #1b1f24;
+      --muted: #57606a;
+      --border: #d8dee4;
+      --accent: #0969da;
+      --accent-soft: #eef5ff;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .meta-updated {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    main {
+      max-width: 1180px;
+      margin: 20px auto 48px;
+      padding: 0 20px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .controls-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      flex: 1 1 420px;
+    }
+    input[type="search"], select {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 11px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+    }
+    input[type="search"] {
+      min-width: 220px;
+      flex: 1 1 220px;
+    }
+    .count-badge {
+      font-size: 0.88rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-subtle);
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafbfd; }
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .score-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    a.work-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a.work-link:hover { text-decoration: underline; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      padding: 16px;
+    }
+    .summary-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .summary-card h3 {
+      margin: 0;
+      padding: 10px 14px;
+      font-size: 0.98rem;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+    .status-box {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .error-box {
+      padding: 24px 20px;
+      color: #b42318;
+      background: #fef3f2;
+      border: 1px solid #fecdca;
+      border-radius: var(--radius);
+    }
+    footer {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>鑑賞記録アーカイブ</h1>
+      <div id="updated-at" class="meta-updated">データを読み込み中...</div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="tabs" aria-label="表示カテゴリー">
+      <button class="tab-btn active" data-tab="film">映画全記録</button>
+      <button class="tab-btn" data-tab="anime_all">アニメ全記録（TV＋劇場）</button>
+      <button class="tab-btn" data-tab="tv">TV・OVA</button>
+      <button class="tab-btn" data-tab="animation">劇場アニメ</button>
+      <button class="tab-btn" data-tab="summary">集計（監督・スタジオ）</button>
+    </nav>
+
+    <div id="list-controls" class="controls">
+      <div class="controls-left">
+        <input id="search-input" type="search" placeholder="作品名・監督・スタジオで検索..." />
+        <select id="min-score-select" aria-label="最低評点">
+          <option value="">評点：すべて</option>
+          <option value="9.5">9.5 以上</option>
+          <option value="9.0">9.0 以上</option>
+          <option value="8.5">8.5 以上</option>
+          <option value="8.0">8.0 以上</option>
+        </select>
+        <select id="sort-select" aria-label="並び順">
+          <option value="default">並び順：リスト順</option>
+          <option value="score_desc">評点が高い順</option>
+          <option value="score_asc">評点が低い順</option>
+          <option value="year_desc">年が新しい順</option>
+          <option value="year_asc">年が古い順</option>
+        </select>
+      </div>
+      <div id="count-badge" class="count-badge">0件</div>
+    </div>
+
+    <div id="app-content" class="panel">
+      <div class="status-box">archive.json を読み込んでいます...</div>
+    </div>
+  </main>
+
+  <footer id="footer-info">スプレッドシート連携JSON（archive.json）から描画</footer>
+
+  <script>
+    const state = {
+      payload: null,
+      data: { film: [], anime_all: [], tv: [], animation: [] },
+      summary: { film: null, anime: null },
+      tab: 'film',
+      query: '',
+      minScore: '',
+      sort: 'default',
+    };
+
+    const $content = document.getElementById('app-content');
+    const $controls = document.getElementById('list-controls');
+    const $search = document.getElementById('search-input');
+    const $minScore = document.getElementById('min-score-select');
+    const $sort = document.getElementById('sort-select');
+    const $countBadge = document.getElementById('count-badge');
+    const $updatedAt = document.getElementById('updated-at');
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatScore(score) {
+      if (score === null || score === undefined || Number.isNaN(Number(score))) return '-';
+      return Number(score).toFixed(1);
+    }
+
+    function getFilteredRows(rows) {
+      const q = state.query.trim().toLowerCase();
+      const minS = state.minScore ? Number(state.minScore) : null;
+
+      let list = rows.filter((item) => {
+        if (minS !== null) {
+          if (item.score === null || item.score === undefined || Number(item.score) < minS) {
+            return false;
+          }
+        }
+        if (q) {
+          const hay = `${item.title || ''} ${item.director || ''} ${item.studio || ''} ${item.note || ''} ${item.year || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sort === 'score_desc') {
+        list.sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || a.no - b.no);
+      } else if (state.sort === 'score_asc') {
+        list.sort((a, b) => (a.score ?? 999) - (b.score ?? 999) || a.no - b.no);
+      } else if (state.sort === 'year_desc') {
+        list.sort((a, b) => (b.year ?? -1) - (a.year ?? -1) || a.no - b.no);
+      } else if (state.sort === 'year_asc') {
+        list.sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.no - b.no);
+      }
+      return list;
+    }
+
+    function renderWorksTable(tabKey) {
+      const showStudio = tabKey !== 'film';
+      const showNote = tabKey !== 'film';
+      const rows = getFilteredRows(state.data[tabKey] || []);
+      $countBadge.textContent = `${rows.length}件`;
+
+      if (rows.length === 0) {
+        $content.innerHTML = '<div class="status-box">条件に一致する作品が見つかりませんでした。</div>';
+        return;
+      }
+
+      const bodyHtml = rows.map((item) => {
+        const titleCell = item.url
+          ? `<a class="work-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>`
+          : escapeHtml(item.title);
+
+        const kindBadge = tabKey === 'anime_all' && item._kindLabel
+          ? ` <span style="font-size:0.75rem;color:#57606a;">[${escapeHtml(item._kindLabel)}]</span>`
+          : '';
+
+        return `
+          <tr>
+            <td class="num">${escapeHtml(item.no)}</td>
+            <td>${titleCell}${kindBadge}</td>
+            <td class="num"><span class="score-pill">${escapeHtml(formatScore(item.score))}</span></td>
+            <td class="num">${escapeHtml(item.year ?? '-')}</td>
+            <td>${escapeHtml(item.director || '-')}</td>
+            ${showStudio ? `<td>${escapeHtml(item.studio || '-')}</td>` : ''}
+            ${showNote ? `<td>${escapeHtml(item.note || '')}</td>` : ''}
+          </tr>
+        `;
+      }).join('');
+
+      $content.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="num">No</th>
+                <th>作品名</th>
+                <th class="num">評点</th>
+                <th class="num">年</th>
+                <th>監督</th>
+                ${showStudio ? '<th>制作スタジオ</th>' : ''}
+                ${showNote ? '<th>備考</th>' : ''}
+              </tr>
+            </thead>
+            <tbody>${bodyHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderRankingCard(title, items) {
+      const rows = (items || []).slice(0, 30).map((d, idx) => `
+        <tr>
+          <td class="num">${idx + 1}</td>
+          <td>${escapeHtml(d.name)}</td>
+          <td class="num">${escapeHtml(d.count)}</td>
+          <td class="num">${d.avg !== undefined && d.avg !== null ? Number(d.avg).toFixed(2) : '-'}</td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="summary-card">
+          <h3>${escapeHtml(title)}</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="num">#</th>
+                  <th>名前</th>
+                  <th class="num">本数</th>
+                  <th class="num">平均</th>
+                </tr>
+              </thead>
+              <tbody>${rows || '<tr><td colspan="4">集計データなし</td></tr>'}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSummary() {
+      $countBadge.textContent = '集計ビュー';
+      const filmDirs = (state.summary.film?.directors || []).filter((d) => d.group === 'all');
+      const animeDirsAll = state.summary.anime?.directors?.all || [];
+      const animeStusAll = state.summary.anime?.studios?.all || [];
+      const animeStusTv = state.summary.anime?.studios?.tv || [];
+
+      $content.innerHTML = `
+        <div class="summary-grid">
+          ${renderRankingCard('映画 監督別集計（全体）', filmDirs)}
+          ${renderRankingCard('アニメ 監督別集計（TV＋劇場）', animeDirsAll)}
+          ${renderRankingCard('アニメ スタジオ別集計（TV＋劇場）', animeStusAll)}
+          ${renderRankingCard('TVアニメ スタジオ別集計', animeStusTv)}
+        </div>
+      `;
+    }
+
+    function render() {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === state.tab);
+      });
+
+      if (state.tab === 'summary') {
+        $controls.style.display = 'none';
+        renderSummary();
+      } else {
+        $controls.style.display = 'flex';
+        renderWorksTable(state.tab);
+      }
+    }
+
+    async function initArchive() {
+      try {
+        const res = await fetch(`./archive.json?t=${Date.now()}`);
+        if (!res.ok) {
+          throw new Error(`archive.json の取得に失敗しました (HTTP ${res.status})`);
+        }
+        const payload = await res.json();
+        state.payload = payload;
+
+        const film = payload.data?.film || [];
+        const tv = (payload.data?.tv || []).map((x) => Object.assign({ _kindLabel: 'TV/OVA' }, x));
+        const animation = (payload.data?.animation || []).map((x) => Object.assign({ _kindLabel: '劇場' }, x));
+
+        // アニメ全記録はフロントエンド側でTV＋劇場を結合し、評点順または配列順に整理
+        const animeAll = [...tv, ...animation];
+
+        state.data = {
+          film: film,
+          tv: tv,
+          animation: animation,
+          anime_all: animeAll,
+        };
+        state.summary = payload.summary || { film: null, anime: null };
+
+        if (payload.updatedAt) {
+          $updatedAt.textContent = `最終更新：${payload.updatedAt}`;
+        } else {
+          $updatedAt.textContent = '最終更新：不明';
+        }
+
+        render();
+      } catch (err) {
+        console.error(err);
+        $updatedAt.textContent = '読み込みエラー';
+        $controls.style.display = 'none';
+        $content.innerHTML = `
+          <div class="error-box">
+            <strong>データの読み込みに失敗しました</strong>
+            <p>${escapeHtml(err.message || err)}</p>
+          </div>
+        `;
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    $search.addEventListener('input', (e) => {
+      state.query = e.target.value;
+      render();
+    });
+
+    $minScore.addEventListener('change', (e) => {
+      state.minScore = e.target.value;
+      render();
+    });
+
+    $sort.addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      render();
+    });
+
+    initArchive();
+  </script>
+</body>
+</html>
