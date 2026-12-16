@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T22:42:32+09:00",
+  "updatedAt": "2026-12-17T00:19:00+09:00",
   "counts": {
     "film": 1306,
     "tv": 263,
@@ -17278,7 +17278,7 @@
         "score": 7.5,
         "year": 2000,
         "director": "こだま兼嗣",
-        "studio": "トムス・エンタテインメント",
+        "studio": "東京ムービー",
         "note": "",
         "url": "http://amberfeb.hatenablog.com/entry/2015/06/29/233000"
       },
@@ -17288,7 +17288,7 @@
         "score": 7.5,
         "year": 2003,
         "director": "こだま兼嗣",
-        "studio": "トムス・エンタテインメント",
+        "studio": "東京ムービー",
         "note": "",
         "url": "http://amberfeb.hatenablog.com/entry/2015/06/29/233000"
       },
@@ -17748,7 +17748,7 @@
         "score": 7,
         "year": 2001,
         "director": "こだま兼嗣",
-        "studio": "トムス・エンタテインメント",
+        "studio": "東京ムービー",
         "note": "",
         "url": "http://amberfeb.hatenablog.com/entry/2015/06/29/233000"
       },
@@ -17768,7 +17768,7 @@
         "score": 7,
         "year": 2002,
         "director": "こだま兼嗣",
-        "studio": "トムス・エンタテインメント",
+        "studio": "東京ムービー",
         "note": "",
         "url": "http://amberfeb.hatenablog.com/entry/2015/06/29/233000"
       },
@@ -26092,6 +26092,11 @@
             "avg": 7.38
           },
           {
+            "name": "東京ムービー",
+            "count": 4,
+            "avg": 7.25
+          },
+          {
             "name": "コミックス・ウェーブ・フィルム",
             "count": 8,
             "avg": 7.21
@@ -26117,11 +26122,6 @@
             "avg": 7.08
           },
           {
-            "name": "トムス・エンタテインメント",
-            "count": 6,
-            "avg": 7
-          },
-          {
             "name": "グラフィニカ",
             "count": 2,
             "avg": 6.75
@@ -26134,6 +26134,11 @@
           {
             "name": "キョクイチ東京ムービー",
             "count": 3,
+            "avg": 6.5
+          },
+          {
+            "name": "トムス・エンタテインメント",
+            "count": 2,
             "avg": 6.5
           },
           {
@@ -26404,6 +26409,11 @@
             "avg": 7.33
           },
           {
+            "name": "東京ムービー",
+            "count": 4,
+            "avg": 7.25
+          },
+          {
             "name": "studio MOTHER",
             "count": 2,
             "avg": 7.25
@@ -26422,11 +26432,6 @@
             "name": "GoHands",
             "count": 3,
             "avg": 7.17
-          },
-          {
-            "name": "トムス・エンタテインメント",
-            "count": 6,
-            "avg": 7
           },
           {
             "name": "スタジオKAI",
@@ -26461,6 +26466,11 @@
           {
             "name": "キョクイチ東京ムービー",
             "count": 3,
+            "avg": 6.5
+          },
+          {
+            "name": "トムス・エンタテインメント",
+            "count": 2,
             "avg": 6.5
           },
           {
